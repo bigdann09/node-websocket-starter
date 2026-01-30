@@ -1,0 +1,18 @@
+import { PerfectCursor } from "perfect-cursors"
+import { useCallback, useLayoutEffect, useState } from "react"
+
+export const useCursor = (cb, point) => {
+  const [pc] = useState(() => new PerfectCursor(cb))
+
+  useLayoutEffect(() => {
+    if (point) pc.addPoint(point)
+    return () => pc.dispose()
+  }, [pc])
+
+  const onPointChange = useCallback(
+    (point) => pc.addPoint(point),
+    [pc]
+  )
+
+  return onPointChange
+}
